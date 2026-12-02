@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WordCraft — Word Formation Lab</title>
+  <meta name="description" content="Интерактивный тренажёр английского словообразования: карточки, конструктор слов, детектив контекста и финальный квиз. 43 слова, 23 предложения, 15 вопросов." />
+  <meta name="theme-color" content="#4F46E5" />
+  <meta property="og:title" content="WordCraft — Word Formation Lab" />
+  <meta property="og:description" content="Учите английское словообразование играя: -ment, -ic/-ally, en-/-en." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234F46E5'/%3E%3Ctext x='32' y='45' font-size='34' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3EW%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="orb orb--indigo" aria-hidden="true"></div>
+  <div class="orb orb--teal" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar__progress" aria-hidden="true"><span id="global-progress"></span></div>
+    <div class="shell topbar__inner">
+      <a class="brand" href="#">
+        <span class="brand__mark" aria-hidden="true">W</span>
+        <span class="brand__text">
+          <strong>WordCraft</strong>
+          <small>Word Formation Lab</small>
+        </span>
+      </a>
+
+      <div class="hud" aria-label="Ваш прогресс">
+        <div class="hud__pill hud__pill--xp" title="Опыт">
+          <span class="hud__icon" aria-hidden="true">⚡</span>
+          <b id="xp-value">0</b>
+          <span class="hud__unit">XP</span>
+        </div>
+        <div class="hud__pill hud__pill--streak" title="Дней подряд">
+          <span class="hud__icon" aria-hidden="true">🔥</span>
+          <b id="streak-value">0</b>
+        </div>
+      </div>
+    </div>
+
+    <nav class="shell tabs" role="tablist" aria-label="Разделы приложения">
+      <button class="tab is-active" id="tab-study" role="tab" aria-selected="true" aria-controls="panel-study" data-tab="study">
+        <span aria-hidden="true">📚</span> Теория
+      </button>
+      <button class="tab" id="tab-builder" role="tab" aria-selected="false" aria-controls="panel-builder" data-tab="builder" tabindex="-1">
+        <span aria-hidden="true">🧩</span> Конструктор
+      </button>
+      <button class="tab" id="tab-detective" role="tab" aria-selected="false" aria-controls="panel-detective" data-tab="detective" tabindex="-1">
+        <span aria-hidden="true">🔎</span> Детектив
+      </button>
+      <button class="tab" id="tab-quiz" role="tab" aria-selected="false" aria-controls="panel-quiz" data-tab="quiz" tabindex="-1">
+        <span aria-hidden="true">🏆</span> Квиз
+      </button>
+    </nav>
+  </header>
+
+  <main id="main" class="shell main">
+    <!-- ═══════════════ ТЕОРИЯ И КАРТОЧКИ ═══════════════ -->
+    <section class="panel is-active" id="panel-study" role="tabpanel" aria-labelledby="tab-study">
+      <div class="page-head">
+        <span class="eyebrow">Теория · практика · прогресс</span>
+        <h1>Собирайте слова <span class="grad">как конструктор</span></h1>
+        <p>Три правила, 43 карточки и живая практика. Учитесь в своём темпе — прогресс сохраняется в браузере.</p>
+        <div class="mini-stats">
+          <div class="mini-stat"><b id="mastered-count">0</b><span>из 43 освоено</span></div>
+          <div class="mini-stat"><b id="detective-stat">0</b><span>пропусков закрыто</span></div>
+          <div class="mini-stat"><b id="badge-count">0</b><span>наград получено</span></div>
+        </div>
+      </div>
+
+      <div class="rules" aria-label="Правила словообразования">
+        <details class="rule rule--nouns" open>
+          <summary>
+            <span class="rule__tag">Nouns</span>
+            <span class="rule__title">Существительные · <code>-ment</code></span>
+            <span class="rule__chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="rule__body">
+            <p>Глагол + <b>-ment</b> → существительное. Это самое частое превращение в экзаменационных заданиях.</p>
+            <div class="examples">
+              <span>achieve → <b>achievement</b></span>
+              <span>govern → <b>government</b></span>
+              <span>argue → <b>argument</b></span>
+              <span>equip → <b>equipment</b></span>
+            </div>
+            <p class="tip">💡 После <b>several, many, all, a lot of</b> нужно множественное число: <b>-ments</b>. А <b>equipment</b> — неисчисляемое, без <i>-s</i>.</p>
+          </div>
+        </details>
+
+        <details class="rule rule--adj">
+          <summary>
+            <span class="rule__tag">Adj / Adv</span>
+            <span class="rule__title">Прилагательные и наречия · <code>-ic / -al</code></span>
+            <span class="rule__chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="rule__body">
+            <p>Основа → прилагательное (<b>-ic</b>, <b>-al</b>) → наречие (<b>-ly</b>, <b>-ally</b>).</p>
+            <div class="examples">
+              <span>hero → <b>heroic</b> → <b>heroically</b></span>
+              <span>science → <b>scientific</b> → <b>scientifically</b></span>
+              <span>practice → <b>practical</b> → <b>practically</b></span>
+            </div>
+            <p class="tip">💡 Прилагательное на <b>-ic</b> превращается в наречие через <b>-ally</b>: <i>dramatically, energetically, enthusiastically</i>.</p>
+          </div>
+        </details>
+
+        <details class="rule rule--verbs">
+          <summary>
+            <span class="rule__tag">Verbs</span>
+            <span class="rule__title">Глаголы · <code>en- / -en</code></span>
+            <span class="rule__chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="rule__body">
+            <p>Приставка <b>en-</b> или суффикс <b>-en</b> превращают основу в глагол.</p>
+            <div class="examples">
+              <span>rich → <b>enrich</b></span>
+              <span>courage → <b>encourage</b></span>
+              <span>strong → <b>strengthen</b></span>
+              <span>wide → <b>widen</b></span>
+            </div>
+            <p class="tip">💡 Следите за временем! Past Simple / Participle → <b>-ed</b> (<i>enabled, encircled</i>), Continuous → <b>-ing</b> (<i>lessening, encouraging</i>).</p>
+          </div>
+        </details>
+      </div>
+
+      <section class="achievements" aria-labelledby="ach-title">
+        <div class="section-head">
+          <h2 id="ach-title">Награды</h2>
+          <span class="section-head__meta" id="ach-meta">0 / 6</span>
+        </div>
+        <div class="badges" id="badges"></div>
+      </section>
+
+      <section class="deck-section" aria-labelledby="deck-title">
+        <div class="section-head">
+          <h2 id="deck-title">Флеш-карточки</h2>
+          <label class="switch" for="ru-toggle">
+            <input type="checkbox" id="ru-toggle" />
+            <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+            <span class="switch__label">Перевод</span>
+          </label>
+        </div>
+
+        <div class="deck-toolbar">
+          <div class="chips" id="card-filters" role="group" aria-label="Фильтр карточек">
+            <button class="chip is-active" data-filter="all">Все <span>43</span></button>
+            <button class="chip" data-filter="nouns">Существительные <span>15</span></button>
+            <button class="chip" data-filter="adjectives">Adj / Adv <span>10</span></button>
+            <button class="chip" data-filter="verbs">Глаголы <span>18</span></button>
+          </div>
+          <span class="deck-count" id="deck-count">1 / 43</span>
+        </div>
+
+        <div class="deck">
+          <button class="deck__nav" id="card-prev" type="button" aria-label="Предыдущая карточка">←</button>
+          <div class="flashcard" id="flashcard" role="group" tabindex="0" aria-label="Флеш-карточка" aria-describedby="deck-hint">
+            <div class="flashcard__inner">
+              <div class="flashcard__face flashcard__front" id="card-front"></div>
+              <div class="flashcard__face flashcard__back" id="card-back"></div>
+            </div>
+          </div>
+          <button class="deck__nav" id="card-next" type="button" aria-label="Следующая карточка">→</button>
+        </div>
+        <p class="deck-hint" id="deck-hint">Клик или <kbd>Пробел</kbd> — перевернуть · <kbd>←</kbd> <kbd>→</kbd> — листать</p>
+      </section>
+    </section>
+
+    <!-- ═══════════════ КОНСТРУКТОР ═══════════════ -->
+    <section class="panel" id="panel-builder" role="tabpanel" aria-labelledby="tab-builder" hidden>
+      <div class="page-head">
+        <span class="eyebrow">Мини-игра · 60 секунд</span>
+        <h1>Соберите слово <span class="grad">на скорость</span></h1>
+        <p>Выберите правильную форму для указанной части речи. Серия верных ответов увеличивает множитель.</p>
+      </div>
+
+      <div class="game">
+        <div class="game__top">
+          <div class="timer">
+            <div class="timer__bar"><span id="builder-timer"></span></div>
+            <b id="builder-time">60 с</b>
+          </div>
+          <div class="game__score"><span>Счёт</span><b id="builder-score">0</b></div>
+          <div class="game__combo" id="builder-combo">×1</div>
+        </div>
+        <div class="builder-stage" id="builder-stage"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ ДЕТЕКТИВ ═══════════════ -->
+    <section class="panel" id="panel-detective" role="tabpanel" aria-labelledby="tab-detective" hidden>
+      <div class="page-head">
+        <span class="eyebrow">Экзаменационные предложения · 23</span>
+        <h1>Детектив <span class="grad">контекста</span></h1>
+        <p>Впишите нужную форму слова в скобках. Умная проверка подскажет, если слово образовано верно, но грамматическая форма не та.</p>
+        <div class="progress-line" aria-hidden="true"><span id="detective-bar"></span></div>
+      </div>
+
+      <div class="detective" id="detective-card">
+        <div class="detective__top">
+          <span class="detective__counter" id="sentence-counter">Предложение 1 из 23</span>
+          <span class="detective__blanks" id="sentence-blanks">0 / 58</span>
+        </div>
+        <div class="detective__dots" id="sentence-dots" aria-hidden="true"></div>
+        <div class="sentence" id="sentence-body"></div>
+        <div class="feedback" id="sentence-feedback" aria-live="polite"></div>
+        <div class="detective__actions">
+          <button class="btn btn--ghost" id="btn-hint" type="button">💡 Подсказка</button>
+          <span class="spacer"></span>
+          <button class="btn btn--ghost" id="btn-skip" type="button">Пропустить</button>
+          <button class="btn btn--primary" id="btn-check" type="button">Проверить</button>
+          <button class="btn btn--primary" id="btn-next" type="button" hidden>Дальше →</button>
+        </div>
+      </div>
+
+      <div class="summary" id="detective-summary" hidden></div>
+
+      <div class="reset-row">
+        <button class="link-danger" id="reset-progress" type="button">Сбросить прогресс упражнений</button>
+      </div>
+    </section>
+
+    <!-- ═══════════════ КВИЗ ═══════════════ -->
+    <section class="panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+      <div class="page-head">
+        <span class="eyebrow">Финальная битва · 15 вопросов</span>
+        <h1>Квиз <span class="grad">на выживание</span></h1>
+        <p>Ловушки, похожие формы и слова-обманки. Проверьте, насколько уверенно вы чувствуете словообразование.</p>
+      </div>
+      <div class="quiz" id="quiz-card"></div>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <p><b>WordCraft</b> · Word Formation Lab · создано по учебным материалам</p>
+    <p class="footer__muted">Прогресс хранится локально в вашем браузере · без регистрации</p>
+  </footer>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div class="noscript">Для работы тренажёра нужен включённый JavaScript.</div>
+  </noscript>
+
+  <script src="app.js"></script>
+</body>
+</html>
